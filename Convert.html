@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversión de unidades</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #5563DE, #74ABE2);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      width: 350px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #fff;
+      color: #5563DE;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #5563DE;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    p {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #fff;
+      color: #5563DE;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Conversión de unidades</h1>
+
+    <!-- Campo para ingresar el valor -->
+    <input type="number" id="metros" placeholder="Ingrese el valor en metros" step="any"><br>
+
+    <!-- Botón para calcular -->
+    <button onclick="convertir()">Convertir</button>
+
+    <!-- Resultado -->
+    <p id="resultado"></p>
+
+    <!-- Enlace de regreso -->
+    <a href="index.html">⬅ Volver al menú</a>
+  </div>
+
+  <script>
+    function convertir() {
+      // Obtener el valor en metros
+      const metros = parseFloat(document.getElementById("metros").value);
+
+      // Validar entrada
+      if (isNaN(metros)) {
+        document.getElementById("resultado").textContent = "Por favor, ingrese un valor válido.";
+        return;
+      }
+
+      // Realizar conversiones
+      const centimetros = metros * 100;
+      const kilometros = metros / 1000;
+
+      // Mostrar resultados
+      document.getElementById("resultado").innerHTML = `
+        ${metros} metros equivalen a:<br>
+        <strong>${centimetros.toFixed(2)}</strong> centímetros<br>
+        <strong>${kilometros.toFixed(1)}</strong> kilómetros
+      `;
+    }
+  </script>
+</body>
+</html>

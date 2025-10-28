@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promedio de un estudiante</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #5563DE, #74ABE2);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      width: 350px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #fff;
+      color: #5563DE;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #5563DE;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    p {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #fff;
+      color: #5563DE;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Promedio de un estudiante</h1>
+
+    <!-- Nombre del estudiante -->
+    <input type="text" id="nombre" placeholder="Nombre del estudiante"><br>
+
+    <!-- Calificaciones -->
+    <input type="number" id="nota1" placeholder="Primera calificación" step="any"><br>
+    <input type="number" id="nota2" placeholder="Segunda calificación" step="any"><br>
+    <input type="number" id="nota3" placeholder="Tercera calificación" step="any"><br>
+
+    <!-- Botón para calcular -->
+    <button onclick="calcularPromedio()">Calcular promedio</button>
+
+    <!-- Resultado -->
+    <p id="resultado"></p>
+
+    <!-- Enlace de regreso -->
+    <a href="index.html">⬅ Volver al menú</a>
+  </div>
+
+  <script>
+    function calcularPromedio() {
+      // Obtener el nombre y las calificaciones
+      const nombre = document.getElementById("nombre").value.trim();
+      const n1 = parseFloat(document.getElementById("nota1").value);
+      const n2 = parseFloat(document.getElementById("nota2").value);
+      const n3 = parseFloat(document.getElementById("nota3").value);
+
+      // Validar datos
+      if (!nombre) {
+        document.getElementById("resultado").textContent = "Por favor, ingrese el nombre del estudiante.";
+        return;
+      }
+
+      if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+        document.getElementById("resultado").textContent = "Ingrese las tres calificaciones correctamente.";
+        return;
+      }
+
+      // Calcular promedio
+      const promedio = (n1 + n2 + n3) / 3;
+
+      // Mostrar resultado
+      document.getElementById("resultado").textContent =
+        `El promedio de ${nombre} es: ${promedio.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
